@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>利用規約 - Drafty</title>
+    <meta name="description" content="Draftyの利用規約">
+    <link rel="alternate" hreflang="ja" href="terms.html">
+    <link rel="alternate" hreflang="en" href="terms-en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Note */
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .note strong {
+            color: var(--text);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="terms.html" class="active">日本語</a>
+                <a href="terms-en.html">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>利用規約</h1>
+            <p class="last-updated">最終更新日: 2025年1月</p>
+
+            <p>本利用規約（以下「本規約」）は、Drafty（以下「本アプリ」）の利用条件を定めるものです。本アプリをダウンロード、インストール、または使用することにより、お客様は本規約に同意したものとみなされます。</p>
+
+            <h2>1. サービスの概要</h2>
+            <p>本アプリは、macOS向けのメニューバー常駐型テキストメモアプリケーションです。以下の機能を提供します：</p>
+            <ul>
+                <li>一時的なテキストメモの作成・編集</li>
+                <li>AI添削機能（外部API使用、オプション機能）</li>
+                <li>クリップボード履歴管理</li>
+                <li>グローバルホットキーによるアクセス</li>
+            </ul>
+
+            <h2>2. 利用条件</h2>
+            <h3>対象ユーザー</h3>
+            <p>本アプリは13歳以上の方を対象としています。13歳未満の方は本アプリを使用できません。</p>
+
+            <h3>システム要件</h3>
+            <p>本アプリを使用するには、macOS 13.0（Ventura）以降を搭載したMacが必要です。</p>
+
+            <h3>必要な権限</h3>
+            <p>本アプリの機能を利用するには、以下のシステム権限を許可する必要があります：</p>
+            <ul>
+                <li><strong>アクセシビリティ</strong>: グローバルホットキーを使用するために必要</li>
+            </ul>
+
+            <h2>3. 料金</h2>
+            <p>本アプリは無料でご利用いただけます。</p>
+            <p>ただし、AI添削機能を利用するには、お客様ご自身のOpenAIまたはClaude APIキーが必要です。APIの利用料金は、各サービスの料金体系に従い、お客様の負担となります。</p>
+
+            <h2>4. ユーザーの責任</h2>
+            <h3>AI添削機能に関する責任</h3>
+            <p>AI添削機能を使用する際、お客様は以下の責任を負います：</p>
+            <ul>
+                <li>機密情報や個人情報を添削対象テキストに含めないこと</li>
+                <li>各AIサービスの利用規約を遵守すること</li>
+                <li>APIキーを適切に管理し、第三者への漏洩を防ぐこと</li>
+            </ul>
+
+            <div class="note">
+                <strong>重要</strong>: AI添削機能を使用すると、入力したテキストがOpenAIまたはClaudeのサーバーに送信されます。機密情報、個人情報、その他センシティブな情報は添削対象に含めないでください。
+            </div>
+
+            <h3>禁止事項</h3>
+            <p>お客様は、本アプリを以下の目的で使用してはなりません：</p>
+            <ul>
+                <li>違法な活動</li>
+                <li>他者のプライバシーを侵害する行為</li>
+                <li>本アプリの改変、リバースエンジニアリング、または不正なアクセス</li>
+                <li>本アプリの再配布または転売</li>
+                <li>AIサービスの利用規約に違反する行為</li>
+            </ul>
+
+            <h2>5. 知的財産権</h2>
+            <p>本アプリおよびそのすべてのコンテンツ、機能、デザインに関する知的財産権は、当社に帰属します。本規約は、これらの知的財産権をお客様に譲渡するものではありません。</p>
+            <p>お客様が本アプリを使用して作成したテキストに関する権利は、お客様に帰属します。</p>
+
+            <h2>6. 免責事項</h2>
+            <h3>サービスの提供</h3>
+            <p>本アプリは「現状有姿」で提供されます。当社は、本アプリの完全性、正確性、信頼性、または特定の目的への適合性について、明示または黙示を問わず、いかなる保証も行いません。</p>
+
+            <h3>AI添削の精度</h3>
+            <p>本アプリのAI添削機能は、外部のAIサービスを使用しています。添削結果の精度は、AIサービスの性能に依存します。重要なメッセージについては、必ずご自身で確認してから使用してください。</p>
+
+            <h3>データの損失</h3>
+            <p>本アプリのメモ機能は一時的なものであり、アプリ終了時にデータは消去されます。当社は、以下に起因するデータの損失について責任を負いません：</p>
+            <ul>
+                <li>アプリの予期しない終了</li>
+                <li>システムのクラッシュ</li>
+                <li>ユーザーの操作ミス</li>
+                <li>その他の予期せぬ事態</li>
+            </ul>
+            <p>重要なテキストは、他のアプリケーションに保存することをお勧めします。</p>
+
+            <h2>7. 責任の制限</h2>
+            <p>適用法で認められる最大限の範囲において、当社は、本アプリの使用または使用不能に起因する直接的、間接的、偶発的、特別、または結果的損害について、一切の責任を負いません。</p>
+
+            <h2>8. 外部サービス</h2>
+            <p>本アプリのAI添削機能は、OpenAI APIまたはClaude APIを使用します。この機能を使用する場合、お客様は各サービスの利用規約およびプライバシーポリシーにも同意したものとみなされます。</p>
+            <ul>
+                <li><a href="https://openai.com/terms/" target="_blank" rel="noopener">OpenAI利用規約</a></li>
+                <li><a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Anthropic利用規約</a></li>
+            </ul>
+            <p>外部サービスの利用に関する詳細は、<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+
+            <h2>9. 規約の変更</h2>
+            <p>当社は、本規約を随時変更する権利を有します。重要な変更がある場合は、アプリ内または本ページで通知します。変更後も本アプリを継続して使用することにより、お客様は変更後の規約に同意したものとみなされます。</p>
+
+            <h2>10. 準拠法および管轄</h2>
+            <p>本規約は、日本法に準拠して解釈されるものとします。本規約に関する紛争については、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+
+            <h2>11. お問い合わせ</h2>
+            <p>本規約に関するご質問は、<a href="mailto:support@drafty.jp">support@drafty.jp</a>までお問い合わせください。</p>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="index.html">ホーム</a>
+                <a href="privacy.html">プライバシーポリシー</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

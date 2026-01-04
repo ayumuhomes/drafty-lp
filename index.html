@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drafty - 送信前に、ひと呼吸。</title>
+    <meta name="description" content="チャットツールへの誤送信を防ぐ、Mac用メニューバー常駐型の一時メモアプリ。AI添削機能でメッセージを洗練させてから送信。">
+    <link rel="alternate" hreflang="ja" href="index.html">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --primary-light: #A78BFA;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+            --accent: #3B82F6;
+            --gradient: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+            --navy: #1C1C2E;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
+        }
+
+        .hero .tagline {
+            font-size: 28px;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        section h3 {
+            font-size: 24px;
+            margin: 32px 0 16px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Pain Points */
+        .pain-points {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .pain-points ul {
+            list-style: none;
+        }
+
+        .pain-points li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .pain-points li::before {
+            content: "😱";
+            position: absolute;
+            left: 0;
+        }
+
+        .solution {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 24px;
+        }
+
+        /* Features */
+        .feature-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+        }
+
+        /* Workflow */
+        .workflow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .workflow-step {
+            background: var(--bg-secondary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .workflow-arrow {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        .faq-item h4 {
+            color: var(--text);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        /* Highlight */
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .keyboard-shortcut {
+            background: var(--bg-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 13px;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero .tagline {
+                font-size: 20px;
+            }
+            .workflow {
+                flex-direction: column;
+            }
+            .workflow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="index.html" class="active">日本語</a>
+                <a href="en.html">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <img src="icon.png" alt="Drafty App Icon" class="app-icon">
+                <h1>Drafty</h1>
+                <p class="tagline">送信前に、ひと呼吸。</p>
+                <p class="subtitle">チャットツールへの誤送信を防ぐメニューバー常駐型メモアプリ。<br><strong>AI添削機能</strong>でメッセージを洗練させてから送信。</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0;">
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">📝 メニューバー常駐</span>
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">✨ AI添削</span>
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">📋 クリップボード履歴</span>
+                </div>
+                <a href="#" class="cta-button">App Storeでダウンロード</a>
+                <p style="margin-top: 12px; color: var(--text-secondary); font-size: 14px;">Coming Soon</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>こんな経験、ありませんか？</h2>
+                <div class="pain-points">
+                    <ul>
+                        <li>Slackなどで書いている途中のメッセージを誤送信...</li>
+                        <li>感情的になって書いたメッセージをそのまま送ってしまった...</li>
+                        <li>誤字脱字だらけのメッセージを送信してしまった...</li>
+                        <li>一時的にメモしたいだけなのに、新しいアプリを開くのが面倒...</li>
+                        <li>コピーした内容が上書きされて、さっきの内容が消えた...</li>
+                    </ul>
+                </div>
+                <p class="solution">Draftyなら、すべて解決。</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>Draftyでできること</h2>
+
+                <div class="feature-card" style="border: 2px solid var(--primary);">
+                    <h3>📝 メニューバーから即アクセス</h3>
+                    <p style="font-size: 18px; color: var(--text); margin-bottom: 16px;"><strong>メニューバーに常駐。クリック一つで下書きスペースを表示。</strong></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>どのアプリを使っていても、すぐにメモを開ける
+                        </li>
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>Dockに表示されないから邪魔にならない
+                        </li>
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>グローバルホットキー <span class="keyboard-shortcut">⌘ + Shift + M</span> でいつでも呼び出し
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="feature-card" style="border: 2px solid var(--accent);">
+                    <h3>✨ AI添削で送信前にブラッシュアップ</h3>
+                    <p style="font-size: 18px; color: var(--text); margin-bottom: 16px;"><strong>書いたメッセージをAIが添削。誤字脱字や表現を自動で修正。</strong></p>
+                    <div class="workflow">
+                        <div class="workflow-step">下書きを書く</div>
+                        <span class="workflow-arrow">→</span>
+                        <div class="workflow-step">AI添削</div>
+                        <span class="workflow-arrow">→</span>
+                        <div class="workflow-step">洗練されたメッセージをコピー</div>
+                    </div>
+                    <ul style="list-style: disc; padding-left: 24px; color: var(--text-secondary); margin-top: 16px;">
+                        <li>OpenAI (GPT-4o) と Claude に対応</li>
+                        <li>ショートカット <span class="keyboard-shortcut">⌘ + Shift + A</span> で即座に添削</li>
+                        <li>ビジネスメッセージに適した表現に自動修正</li>
+                    </ul>
+                    <div class="note">
+                        <strong>APIキーについて</strong>: AI添削機能を使用するには、OpenAIまたはClaudeのAPIキーが必要です（別途アカウント作成と従量課金設定が必要）。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📋 クリップボード履歴</h3>
+                    <p>コピーした内容を自動で履歴保存。「さっきコピーしたやつ」がいつでも取り出せます。</p>
+                    <ul style="list-style: disc; padding-left: 24px; color: var(--text-secondary);">
+                        <li>最大20件の履歴を保存</li>
+                        <li>ワンクリックでエディタにペースト</li>
+                        <li>メモリ内のみ保存でプライバシーも安心</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⌨️ VSCode風キーバインド</h3>
+                    <p>効率的なテキスト編集のための充実したキーボードショートカット。</p>
+                    <table>
+                        <tr>
+                            <th>ショートカット</th>
+                            <th>動作</th>
+                        </tr>
+                        <tr>
+                            <td><span class="keyboard-shortcut">⌘ + D</span></td>
+                            <td>単語選択 / 次の同じ単語を追加選択</td>
+                        </tr>
+                        <tr>
+                            <td><span class="keyboard-shortcut">⌥ + Shift + I</span></td>
+                            <td>各行末にカーソルを配置</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>使い方</h2>
+                <div class="code-block">
+<pre>1. メニューバーのDraftyアイコンをクリック（または ⌘ + Shift + M）
+
+2. 送信したいメッセージを下書き
+
+3. ⌘ + Shift + A でAI添削を実行
+
+4. 添削結果を確認して「置換」をクリック
+
+5. ⌘ + A で全選択 → ⌘ + C でコピー
+
+6. チャットツールにペーストして送信！</pre>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>対応環境</h2>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>要件</th>
+                    </tr>
+                    <tr>
+                        <td>OS</td>
+                        <td>macOS 13 Ventura 以降</td>
+                    </tr>
+                    <tr>
+                        <td>AI添削</td>
+                        <td>OpenAI / Claude APIキーが必要</td>
+                    </tr>
+                    <tr>
+                        <td>必要権限</td>
+                        <td>アクセシビリティ（ホットキー用）</td>
+                    </tr>
+                    <tr>
+                        <td>言語</td>
+                        <td>日本語、英語</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>よくある質問</h2>
+
+                <div class="faq-item">
+                    <h4>Q. メモの内容はどこに保存されますか？</h4>
+                    <p>A. メモの内容はメモリ上にのみ保存され、アプリ終了時に自動的に消去されます。永続化されないため、一時的なメモ用途に最適です。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. AI添削を使うと何が送信されますか？</h4>
+                    <p>A. AI添削機能を使用する場合、入力したテキストがOpenAIまたはClaudeのAPIに送信されます。機密情報は含めないようご注意ください。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. APIキーはどこで取得できますか？</h4>
+                    <p>A. OpenAI APIキーは<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAIのサイト</a>から、Claude APIキーは<a href="https://console.anthropic.com/" target="_blank" rel="noopener">Anthropicのコンソール</a>から取得できます（別途アカウント作成と従量課金設定が必要です）。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. クリップボード履歴はどこに保存されますか？</h4>
+                    <p>A. クリップボード履歴はメモリ上にのみ保存されます。アプリ終了時に自動的に消去されるため、プライバシーが保護されます。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. アクセシビリティ権限は何に使われますか？</h4>
+                    <p>A. グローバルホットキー（⌘ + Shift + M でアプリを呼び出す機能）を実現するために必要です。その他の目的には使用しません。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. 無料で使えますか？</h4>
+                    <p>A. アプリ自体は無料です。AI添削機能を使用するには、ご自身のOpenAIまたはClaude APIキーが必要です（API利用料は別途発生します）。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="container">
+                <h2>Draftyで、送信ミスのない毎日を。</h2>
+                <p class="subtitle">下書きはDraftyで。送信はチャットツールで。</p>
+                <a href="#" class="cta-button">App Storeでダウンロード</a>
+                <p style="margin-top: 12px; color: var(--text-secondary); font-size: 14px;">Coming Soon</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="privacy.html">プライバシーポリシー</a>
+                <a href="terms.html">利用規約</a>
+                <a href="mailto:support@drafty.jp">お問い合わせ</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+            <p style="font-style: italic; margin-top: 8px;">Draft + Nifty = Drafty</p>
+        </div>
+    </footer>
+</body>
+</html>

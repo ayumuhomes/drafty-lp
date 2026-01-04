@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drafty - Think Before You Send.</title>
+    <meta name="description" content="A menu bar memo app for Mac that prevents accidental sends on chat tools like Slack. Polish your messages with AI proofreading before sending.">
+    <link rel="alternate" hreflang="ja" href="index.html">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --primary-light: #A78BFA;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+            --accent: #3B82F6;
+            --gradient: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+            --navy: #1C1C2E;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
+        }
+
+        .hero .tagline {
+            font-size: 28px;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        section h3 {
+            font-size: 24px;
+            margin: 32px 0 16px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Pain Points */
+        .pain-points {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .pain-points ul {
+            list-style: none;
+        }
+
+        .pain-points li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .pain-points li::before {
+            content: "😱";
+            position: absolute;
+            left: 0;
+        }
+
+        .solution {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 24px;
+        }
+
+        /* Features */
+        .feature-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+        }
+
+        /* Workflow */
+        .workflow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .workflow-step {
+            background: var(--bg-secondary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .workflow-arrow {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        .faq-item h4 {
+            color: var(--text);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        /* Highlight */
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .keyboard-shortcut {
+            background: var(--bg-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 13px;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero .tagline {
+                font-size: 20px;
+            }
+            .workflow {
+                flex-direction: column;
+            }
+            .workflow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="en.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="index.html">日本語</a>
+                <a href="en.html" class="active">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <img src="icon.png" alt="Drafty App Icon" class="app-icon">
+                <h1>Drafty</h1>
+                <p class="tagline">Think Before You Send.</p>
+                <p class="subtitle">A menu bar memo app that prevents accidental sends on chat tools.<br>Polish your messages with <strong>AI proofreading</strong> before hitting send.</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0;">
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">📝 Menu Bar App</span>
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">✨ AI Proofreading</span>
+                    <span style="background: var(--bg-secondary); padding: 8px 16px; border-radius: 20px; font-size: 14px;">📋 Clipboard History</span>
+                </div>
+                <a href="#" class="cta-button">Download on the App Store</a>
+                <p style="margin-top: 12px; color: var(--text-secondary); font-size: 14px;">Coming Soon</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>Sound familiar?</h2>
+                <div class="pain-points">
+                    <ul>
+                        <li>Accidentally sent a half-written message on Slack, etc...</li>
+                        <li>Sent an emotional message without thinking twice...</li>
+                        <li>Sent a message full of typos and grammatical errors...</li>
+                        <li>Just want to jot something down quickly but don't want to open another app...</li>
+                        <li>Copied something new and lost what you had on clipboard...</li>
+                    </ul>
+                </div>
+                <p class="solution">Drafty solves all of that.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>What Drafty Can Do</h2>
+
+                <div class="feature-card" style="border: 2px solid var(--primary);">
+                    <h3>📝 Instant Access from Menu Bar</h3>
+                    <p style="font-size: 18px; color: var(--text); margin-bottom: 16px;"><strong>Lives in your menu bar. One click to open your drafting space.</strong></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>Open your memo from any app instantly
+                        </li>
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>Doesn't clutter your Dock
+                        </li>
+                        <li style="padding: 12px 0; padding-left: 32px; position: relative; color: var(--text-secondary);">
+                            <span style="position: absolute; left: 0;">✅</span>Global hotkey <span class="keyboard-shortcut">⌘ + Shift + M</span> to summon anytime
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="feature-card" style="border: 2px solid var(--accent);">
+                    <h3>✨ AI Proofreading Before You Send</h3>
+                    <p style="font-size: 18px; color: var(--text); margin-bottom: 16px;"><strong>Let AI polish your messages. Fix typos and improve expressions automatically.</strong></p>
+                    <div class="workflow">
+                        <div class="workflow-step">Write your draft</div>
+                        <span class="workflow-arrow">→</span>
+                        <div class="workflow-step">AI Proofread</div>
+                        <span class="workflow-arrow">→</span>
+                        <div class="workflow-step">Copy refined message</div>
+                    </div>
+                    <ul style="list-style: disc; padding-left: 24px; color: var(--text-secondary); margin-top: 16px;">
+                        <li>Supports OpenAI (GPT-4o) and Claude</li>
+                        <li>Instant proofreading with <span class="keyboard-shortcut">⌘ + Shift + A</span></li>
+                        <li>Automatically adjusts to professional business tone</li>
+                    </ul>
+                    <div class="note">
+                        <strong>About API Keys</strong>: To use AI proofreading, you need an OpenAI or Claude API key (requires creating an account and setting up pay-as-you-go billing).
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📋 Clipboard History</h3>
+                    <p>Automatically saves everything you copy. Retrieve "that thing you copied earlier" anytime.</p>
+                    <ul style="list-style: disc; padding-left: 24px; color: var(--text-secondary);">
+                        <li>Stores up to 20 items</li>
+                        <li>One-click paste to editor</li>
+                        <li>Memory-only storage for privacy</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⌨️ VSCode-Style Key Bindings</h3>
+                    <p>Powerful keyboard shortcuts for efficient text editing.</p>
+                    <table>
+                        <tr>
+                            <th>Shortcut</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td><span class="keyboard-shortcut">⌘ + D</span></td>
+                            <td>Select word / Add next occurrence</td>
+                        </tr>
+                        <tr>
+                            <td><span class="keyboard-shortcut">⌥ + Shift + I</span></td>
+                            <td>Add cursor at end of each line</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>How to Use</h2>
+                <div class="code-block">
+<pre>1. Click the Drafty icon in menu bar (or press ⌘ + Shift + M)
+
+2. Write the message you want to send
+
+3. Press ⌘ + Shift + A for AI proofreading
+
+4. Review the result and click "Replace"
+
+5. Press ⌘ + A to select all → ⌘ + C to copy
+
+6. Paste in your chat tool and send!</pre>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>Requirements</h2>
+                <table>
+                    <tr>
+                        <th>Item</th>
+                        <th>Requirement</th>
+                    </tr>
+                    <tr>
+                        <td>OS</td>
+                        <td>macOS 13 Ventura or later</td>
+                    </tr>
+                    <tr>
+                        <td>AI Proofreading</td>
+                        <td>OpenAI / Claude API key required</td>
+                    </tr>
+                    <tr>
+                        <td>Permissions</td>
+                        <td>Accessibility (for hotkey)</td>
+                    </tr>
+                    <tr>
+                        <td>Languages</td>
+                        <td>Japanese, English</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2>FAQ</h2>
+
+                <div class="faq-item">
+                    <h4>Q. Where is my memo content stored?</h4>
+                    <p>A. Memo content is stored only in memory and automatically cleared when the app quits. No persistence, perfect for temporary notes.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. What data is sent when using AI proofreading?</h4>
+                    <p>A. When using AI proofreading, your text is sent to OpenAI or Claude API. Please avoid including confidential information.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. Where can I get an API key?</h4>
+                    <p>A. OpenAI API keys are available from <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI's website</a>, and Claude API keys from <a href="https://console.anthropic.com/" target="_blank" rel="noopener">Anthropic's console</a> (requires creating an account and setting up pay-as-you-go billing).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. Where is clipboard history stored?</h4>
+                    <p>A. Clipboard history is stored only in memory. It's automatically cleared when the app quits, protecting your privacy.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. What is Accessibility permission used for?</h4>
+                    <p>A. It's needed for the global hotkey feature (⌘ + Shift + M to summon the app). It's not used for any other purpose.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q. Is it free to use?</h4>
+                    <p>A. The app itself is free. To use AI proofreading, you need your own OpenAI or Claude API key (API usage fees apply separately).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="container">
+                <h2>Drafty: No More Send Regrets.</h2>
+                <p class="subtitle">Draft in Drafty. Send in your chat tool.</p>
+                <a href="#" class="cta-button">Download on the App Store</a>
+                <p style="margin-top: 12px; color: var(--text-secondary); font-size: 14px;">Coming Soon</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="privacy-en.html">Privacy Policy</a>
+                <a href="terms-en.html">Terms of Use</a>
+                <a href="mailto:support@drafty.jp">Contact</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+            <p style="font-style: italic; margin-top: 8px;">Draft + Nifty = Drafty</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー - Drafty</title>
+    <meta name="description" content="Draftyのプライバシーポリシー">
+    <link rel="alternate" hreflang="ja" href="privacy.html">
+    <link rel="alternate" hreflang="en" href="privacy-en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        /* Note */
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .note strong {
+            color: var(--text);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="privacy.html" class="active">日本語</a>
+                <a href="privacy-en.html">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>プライバシーポリシー</h1>
+            <p class="last-updated">最終更新日: 2025年1月</p>
+
+            <p>本プライバシーポリシーは、Drafty（以下「本アプリ」）における個人情報の取り扱いについて説明します。</p>
+
+            <h2>1. 収集する情報</h2>
+
+            <h3>本アプリが処理する情報</h3>
+            <p>本アプリは以下の情報を処理します：</p>
+            <ul>
+                <li><strong>メモデータ</strong>: ユーザーが入力したテキスト（メモリ上にのみ保存、アプリ終了時に消去）</li>
+                <li><strong>クリップボード履歴</strong>: コピーされたテキスト（メモリ上にのみ保存、アプリ終了時に消去）</li>
+                <li><strong>設定情報</strong>: アプリの設定（APIキー、ホットキー設定など）</li>
+            </ul>
+
+            <h3>本アプリが収集しない情報</h3>
+            <ul>
+                <li>個人を特定する情報（氏名、メールアドレスなど）</li>
+                <li>位置情報</li>
+                <li>デバイス識別子</li>
+                <li>使用状況の分析データ</li>
+            </ul>
+
+            <h2>2. データの保存場所</h2>
+
+            <h3>メモリ上のデータ</h3>
+            <p>メモの内容およびクリップボード履歴は<strong>メモリ上にのみ保存</strong>されます。ディスクには保存されず、アプリ終了時に自動的に消去されます。</p>
+
+            <h3>設定データ</h3>
+            <p>以下の設定情報は、お使いのMac上にローカル保存されます：</p>
+            <ul>
+                <li>APIキー（OpenAI / Claude）</li>
+                <li>グローバルホットキー設定</li>
+                <li>AIプロバイダーの選択</li>
+                <li>クリップボード監視の有効/無効</li>
+            </ul>
+            <p>これらの設定情報は外部に送信されることはありません。</p>
+
+            <h2>3. 外部サービスとの連携</h2>
+
+            <h3>OpenAI API / Claude API（AI添削機能）</h3>
+            <p>AI添削機能を使用する場合、<strong>入力したテキストがOpenAIまたはClaude APIに送信されます</strong>。これは添削結果を生成するために必要な処理です。</p>
+            <ul>
+                <li><strong>送信されるデータ</strong>: ユーザーが添削をリクエストしたテキスト</li>
+                <li><strong>送信されないデータ</strong>: APIキー以外の設定情報、クリップボード履歴、その他の個人情報</li>
+                <li><strong>APIキーの管理</strong>: お客様ご自身のAPIキーを使用します</li>
+                <li><strong>送信タイミング</strong>: ユーザーが明示的にAI添削機能を実行した時のみ</li>
+            </ul>
+            <p>各サービスのプライバシーポリシーについては、以下をご確認ください：</p>
+            <ul>
+                <li><a href="https://openai.com/privacy/" target="_blank" rel="noopener">OpenAIのプライバシーポリシー</a></li>
+                <li><a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Anthropicのプライバシーポリシー</a></li>
+            </ul>
+
+            <div class="note">
+                <strong>重要</strong>: AI添削機能は任意です。APIキーを設定しない場合、テキストが外部に送信されることはありません。本アプリの基本機能（メモ、クリップボード履歴）は完全にオフラインで動作します。
+            </div>
+
+            <h2>4. アクセシビリティ権限について</h2>
+
+            <h3>なぜアクセシビリティ権限が必要なのか</h3>
+            <p>本アプリは、グローバルホットキー（⌘ + Shift + M でアプリを呼び出す機能）を実現するために、macOSの「アクセシビリティ」権限を必要とします。</p>
+
+            <div class="note">
+                <strong>重要</strong>: 本アプリはアクセシビリティ権限を使用しますが、<strong>キーストロークの記録、他のアプリケーションの監視、画面内容の取得は一切行いません</strong>。この権限は、グローバルホットキーの登録のみに使用されます。
+            </div>
+
+            <h3>アクセシビリティ権限で行うこと</h3>
+            <ul>
+                <li><strong>行うこと</strong>: グローバルホットキーの登録（⌘ + Shift + M など）</li>
+                <li><strong>行わないこと</strong>: キーストロークの記録、他のアプリケーションの監視、画面キャプチャ</li>
+            </ul>
+
+            <h2>5. データの削除</h2>
+
+            <h3>メモとクリップボード履歴</h3>
+            <p>メモの内容とクリップボード履歴は、アプリ終了時に自動的に消去されます。データはディスクに保存されないため、手動での削除は不要です。</p>
+
+            <h3>設定データの削除</h3>
+            <p>設定データ（APIキーを含む）を削除するには、アプリの設定画面から各項目をクリアするか、アプリをアンインストールしてください。</p>
+
+            <h2>6. 第三者への提供</h2>
+            <p>本アプリは、お客様の個人情報を第三者に販売、貸与、または共有しません。AI添削機能を使用する場合のみ、ユーザーが明示的にリクエストしたテキストがAIプロバイダーに送信されます。</p>
+
+            <h2>7. セキュリティ</h2>
+            <p>本アプリは以下のセキュリティ対策を講じています：</p>
+            <ul>
+                <li>メモとクリップボード履歴はメモリ上にのみ保存し、ディスクには保存しません</li>
+                <li>APIキーはmacOSのセキュアな設定領域に保存されます</li>
+                <li>OpenAI / Claude APIとの通信はHTTPSで暗号化されます</li>
+                <li>アプリはサンドボックス環境で動作します</li>
+            </ul>
+
+            <h2>8. 子どものプライバシー</h2>
+            <p>本アプリは13歳未満の子どもを対象としていません。13歳未満の子どもから意図的に個人情報を収集することはありません。</p>
+
+            <h2>9. プライバシーポリシーの変更</h2>
+            <p>本プライバシーポリシーは予告なく変更される場合があります。変更があった場合は、本ページを更新し、最終更新日を変更します。</p>
+
+            <h2>10. お問い合わせ</h2>
+            <p>本プライバシーポリシーに関するご質問は、<a href="mailto:support@drafty.jp">support@drafty.jp</a>までお問い合わせください。</p>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="index.html">ホーム</a>
+                <a href="terms.html">利用規約</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

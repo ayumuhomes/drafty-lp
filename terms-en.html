@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use - Drafty</title>
+    <meta name="description" content="Drafty Terms of Use">
+    <link rel="alternate" hreflang="ja" href="terms.html">
+    <link rel="alternate" hreflang="en" href="terms-en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Note */
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .note strong {
+            color: var(--text);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="en.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="terms.html">日本語</a>
+                <a href="terms-en.html" class="active">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Terms of Use</h1>
+            <p class="last-updated">Last Updated: January 2025</p>
+
+            <p>These Terms of Use ("Terms") govern your use of Drafty ("the App"). By downloading, installing, or using the App, you agree to be bound by these Terms.</p>
+
+            <h2>1. Service Overview</h2>
+            <p>The App is a menu bar-based text memo application for macOS that provides the following features:</p>
+            <ul>
+                <li>Creating and editing temporary text memos</li>
+                <li>AI proofreading (using external API, optional feature)</li>
+                <li>Clipboard history management</li>
+                <li>Global hotkey access</li>
+            </ul>
+
+            <h2>2. Terms of Use</h2>
+            <h3>Eligible Users</h3>
+            <p>The App is intended for users aged 13 and older. Users under 13 years of age are not permitted to use the App.</p>
+
+            <h3>System Requirements</h3>
+            <p>The App requires a Mac running macOS 13.0 (Ventura) or later.</p>
+
+            <h3>Required Permissions</h3>
+            <p>To use the App's features, you must grant the following system permission:</p>
+            <ul>
+                <li><strong>Accessibility</strong>: Required to enable global hotkey functionality</li>
+            </ul>
+
+            <h2>3. Pricing</h2>
+            <p>The App is free to use.</p>
+            <p>However, to use the AI proofreading feature, you need your own OpenAI or Claude API key. API usage fees are charged according to each service's pricing and are your responsibility.</p>
+
+            <h2>4. User Responsibilities</h2>
+            <h3>AI Proofreading Responsibilities</h3>
+            <p>When using the AI proofreading feature, you are responsible for:</p>
+            <ul>
+                <li>Not including confidential or personal information in text submitted for proofreading</li>
+                <li>Complying with each AI service's terms of use</li>
+                <li>Properly managing your API keys and preventing disclosure to third parties</li>
+            </ul>
+
+            <div class="note">
+                <strong>Important</strong>: When using AI proofreading, your text is sent to OpenAI or Claude servers. Do not include confidential information, personal data, or other sensitive information in text submitted for proofreading.
+            </div>
+
+            <h3>Prohibited Uses</h3>
+            <p>You may not use the App for:</p>
+            <ul>
+                <li>Any illegal activities</li>
+                <li>Violating the privacy of others</li>
+                <li>Modifying, reverse engineering, or unauthorized access to the App</li>
+                <li>Redistributing or reselling the App</li>
+                <li>Violating AI service terms of use</li>
+            </ul>
+
+            <h2>5. Intellectual Property</h2>
+            <p>All intellectual property rights in the App and its content, features, and design belong to us. These Terms do not transfer any intellectual property rights to you.</p>
+            <p>You retain all rights to text you create using the App.</p>
+
+            <h2>6. Disclaimers</h2>
+            <h3>Service Provision</h3>
+            <p>The App is provided "as is." We make no warranties, express or implied, regarding the completeness, accuracy, reliability, or fitness for a particular purpose of the App.</p>
+
+            <h3>AI Proofreading Accuracy</h3>
+            <p>The App's AI proofreading feature uses external AI services. Proofreading accuracy depends on the AI service's performance. Always review important messages yourself before using them.</p>
+
+            <h3>Data Loss</h3>
+            <p>The App's memo feature is temporary, and data is cleared when the app quits. We are not responsible for data loss caused by:</p>
+            <ul>
+                <li>Unexpected app termination</li>
+                <li>System crashes</li>
+                <li>User error</li>
+                <li>Other unforeseen circumstances</li>
+            </ul>
+            <p>We recommend saving important text in other applications.</p>
+
+            <h2>7. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by applicable law, we shall not be liable for any direct, indirect, incidental, special, or consequential damages arising from your use or inability to use the App.</p>
+
+            <h2>8. External Services</h2>
+            <p>The App's AI proofreading feature uses OpenAI API or Claude API. By using this feature, you also agree to each service's terms of use and privacy policy.</p>
+            <ul>
+                <li><a href="https://openai.com/terms/" target="_blank" rel="noopener">OpenAI Terms of Use</a></li>
+                <li><a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Anthropic Terms of Use</a></li>
+            </ul>
+            <p>For details about external service usage, please see our <a href="privacy-en.html">Privacy Policy</a>.</p>
+
+            <h2>9. Changes to Terms</h2>
+            <p>We reserve the right to modify these Terms at any time. We will notify you of significant changes through the App or on this page. Your continued use of the App after changes constitutes acceptance of the modified Terms.</p>
+
+            <h2>10. Governing Law and Jurisdiction</h2>
+            <p>These Terms shall be governed by and construed in accordance with the laws of Japan. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the Tokyo District Court as the court of first instance.</p>
+
+            <h2>11. Contact</h2>
+            <p>If you have questions about these Terms, please contact us at <a href="mailto:support@drafty.jp">support@drafty.jp</a>.</p>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="en.html">Home</a>
+                <a href="privacy-en.html">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

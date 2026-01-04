@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Drafty</title>
+    <meta name="description" content="Drafty Privacy Policy">
+    <link rel="alternate" hreflang="ja" href="privacy.html">
+    <link rel="alternate" hreflang="en" href="privacy-en.html">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --border: #d2d2d7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0D14;
+                --bg-secondary: #1C1C2E;
+                --text: #f5f5f7;
+                --text-secondary: #a0a0a5;
+                --border: #2C2C3E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switch a {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-switch a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        /* Note */
+        .note {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .note strong {
+            color: var(--text);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        footer .links {
+            margin-bottom: 16px;
+        }
+
+        footer .links a {
+            margin: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="en.html" class="logo">Drafty</a>
+            <div class="lang-switch">
+                <a href="privacy.html">日本語</a>
+                <a href="privacy-en.html" class="active">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last Updated: January 2025</p>
+
+            <p>This Privacy Policy explains how Drafty ("the App") handles your information.</p>
+
+            <h2>1. Information We Process</h2>
+
+            <h3>Information Processed by the App</h3>
+            <p>The App processes the following information:</p>
+            <ul>
+                <li><strong>Memo Data</strong>: Text entered by the user (stored in memory only, cleared when app quits)</li>
+                <li><strong>Clipboard History</strong>: Copied text (stored in memory only, cleared when app quits)</li>
+                <li><strong>Settings</strong>: App preferences (API keys, hotkey settings, etc.)</li>
+            </ul>
+
+            <h3>Information We Do Not Collect</h3>
+            <ul>
+                <li>Personally identifiable information (name, email, etc.)</li>
+                <li>Location data</li>
+                <li>Device identifiers</li>
+                <li>Usage analytics</li>
+            </ul>
+
+            <h2>2. Data Storage</h2>
+
+            <h3>In-Memory Data</h3>
+            <p>Memo content and clipboard history are stored <strong>only in memory</strong>. They are not saved to disk and are automatically cleared when the app quits.</p>
+
+            <h3>Settings Data</h3>
+            <p>The following settings are stored locally on your Mac:</p>
+            <ul>
+                <li>API keys (OpenAI / Claude)</li>
+                <li>Global hotkey settings</li>
+                <li>AI provider selection</li>
+                <li>Clipboard monitoring enabled/disabled</li>
+            </ul>
+            <p>These settings are never transmitted externally.</p>
+
+            <h2>3. Third-Party Services</h2>
+
+            <h3>OpenAI API / Claude API (AI Proofreading)</h3>
+            <p>When using the AI proofreading feature, <strong>your text is sent to OpenAI or Claude API</strong>. This is required to generate proofreading results.</p>
+            <ul>
+                <li><strong>Data sent</strong>: Text that the user requests to be proofread</li>
+                <li><strong>Data not sent</strong>: Settings (except API key), clipboard history, any other personal information</li>
+                <li><strong>API key management</strong>: You use your own API key</li>
+                <li><strong>When data is sent</strong>: Only when the user explicitly triggers AI proofreading</li>
+            </ul>
+            <p>For each service's privacy practices, please refer to:</p>
+            <ul>
+                <li><a href="https://openai.com/privacy/" target="_blank" rel="noopener">OpenAI Privacy Policy</a></li>
+                <li><a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Anthropic Privacy Policy</a></li>
+            </ul>
+
+            <div class="note">
+                <strong>Important</strong>: AI proofreading is optional. If you don't set up an API key, no text is sent externally. The App's core features (memo, clipboard history) work fully offline.
+            </div>
+
+            <h2>4. Accessibility Permission</h2>
+
+            <h3>Why Accessibility Permission Is Required</h3>
+            <p>The App requires macOS "Accessibility" permission to enable the global hotkey feature (⌘ + Shift + M to summon the app).</p>
+
+            <div class="note">
+                <strong>Important</strong>: Although the App uses Accessibility permission, <strong>it does NOT record keystrokes, monitor other applications, or capture screen content</strong>. This permission is used solely for registering global hotkeys.
+            </div>
+
+            <h3>What Accessibility Permission Is Used For</h3>
+            <ul>
+                <li><strong>What we do</strong>: Register global hotkeys (e.g., ⌘ + Shift + M)</li>
+                <li><strong>What we don't do</strong>: Record keystrokes, monitor other apps, capture screen content</li>
+            </ul>
+
+            <h2>5. Data Deletion</h2>
+
+            <h3>Memo and Clipboard History</h3>
+            <p>Memo content and clipboard history are automatically cleared when the app quits. Since data is not saved to disk, no manual deletion is necessary.</p>
+
+            <h3>Deleting Settings Data</h3>
+            <p>To delete settings data (including API keys), clear each item from the app's settings screen or uninstall the app.</p>
+
+            <h2>6. Third-Party Sharing</h2>
+            <p>The App does not sell, rent, or share your personal information with third parties. Only when using AI proofreading is the text you explicitly request sent to the AI provider.</p>
+
+            <h2>7. Security</h2>
+            <p>The App implements the following security measures:</p>
+            <ul>
+                <li>Memo and clipboard history are stored only in memory, not on disk</li>
+                <li>API keys are stored in macOS's secure settings area</li>
+                <li>Communication with OpenAI / Claude API is encrypted via HTTPS</li>
+                <li>The app runs in a sandboxed environment</li>
+            </ul>
+
+            <h2>8. Children's Privacy</h2>
+            <p>The App is not intended for children under 13. We do not knowingly collect personal information from children under 13.</p>
+
+            <h2>9. Changes to This Policy</h2>
+            <p>This Privacy Policy may be updated without prior notice. When changes are made, we will update this page and modify the "Last Updated" date.</p>
+
+            <h2>10. Contact</h2>
+            <p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:support@drafty.jp">support@drafty.jp</a>.</p>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="en.html">Home</a>
+                <a href="terms-en.html">Terms of Use</a>
+            </div>
+            <p>&copy; 2025 Drafty. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
